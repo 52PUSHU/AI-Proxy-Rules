@@ -1,0 +1,24 @@
+name: Generate rules
+on:
+  push:
+    paths:
+      - source/domains.json
+      - scripts/generate.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/generate.py
+      - name: Commit generated rules
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Loon Mihomo
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate rule sets"
+            git push
+          fi
