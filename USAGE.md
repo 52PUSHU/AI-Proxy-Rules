@@ -1,17 +1,34 @@
 # AI-Proxy-Rules
 
-统一维护 Loon 和 Mihomo 的候选域名规则。仅包含公开服务域名，不包含节点或凭据。规则并非厂商完整端点清单，尚未经过客户端实测。
+统一维护 Loon 和 Mihomo 的候选域名规则。仅包含公开服务域名与通用分流规则，不包含任何节点、订阅链接或个人隐私信息。
+
+## 规则集清单
+
+| 规则集 | 说明 |
+|---|---|
+| `AI` | 主流 AI 工具、Google 全家桶、GitHub、Cursor/Windsurf 等（为兼容现有 Mihomo 配置仍保留基础 YouTube/X 域名） |
+| `YouTubeX` | YouTube（含 `youtubei.googleapis.com`）与 X/Twitter 独立分流；在 Loon 中放在 `AI` 之前可实现单独走指定线路 |
+| `AppleAI` | Apple Intelligence、Siri 与 Private Cloud Compute（不含 `mzstatic.com`，避免 CDN 走代理） |
+| `Copilot` | Microsoft Copilot / Bing AI 可选规则集（若与 `Microsoft365` 同用，放在其之前） |
+| `Microsoft365` | Microsoft 365 / Teams / Outlook 等办公直连或独立分流规则 |
+| `CNFallback` | 国内兜底规则（`DOMAIN-SUFFIX,cn` + `GEOIP,CN,no-resolve`），放在 `[Remote Rule]` 末尾、`FINAL` 之前 |
 
 ## Loon
-在现有配置中创建 AI-PROXY 策略组，并将以下条目合并到 [Remote Rule]，放在其他宽泛规则之前。确保 [Rule] 最终规则为 FINAL,DIRECT。
+
+在 `[Remote Rule]` 中按优先级从上到下引入（去广告放最顶，`YouTubeX` 必须在 `AI` 之前，`CNFallback` 放在最底）：
 
 ```ini
-https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/Microsoft365.list, policy=DIRECT, tag=Microsoft365, enabled=true
-https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AI.list, policy=AI-PROXY, tag=AI, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/YouTubeX.list, policy=YouTube与X, tag=YouTubeX, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AI.list, policy=AI工具, tag=AI, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/Copilot.list, policy=AI工具, tag=Copilot, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AppleAI.list, policy=AI工具, tag=AppleAI, enabled=true
+# ... 其他规则（Apple 直连、流媒体、ChinaMaxNoIP、Global 等）...
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/CNFallback.list, policy=DIRECT, tag=CNFallback, enabled=true
 ```
 
 ## Mihomo
-将以下配置合并到现有配置，不要删除节点及代理组。替换旧 rules（如确实希望其他流量全部直连）。
+
+将以下配置合并到现有配置，不要删除节点及代理组：
 
 ```yaml
 rule-providers:
@@ -35,10 +52,8 @@ rules:
   - MATCH,DIRECT
 ```
 
-Copilot 单独提供可选规则集。若经公司授权需要独立策略，应放在 Microsoft365 之前；默认不启用。m365.cloud.microsoft 等域名也可能承载其他办公功能。地区限制不保证通过网络配置解决。
+## 维护说明
 
-Google、GitHub、X、YouTube 采用较宽域名范围，不限 AI。若需严格 AI-only，请缩小源列表。
-
-公开仓库才可直接匿名下载上述 URL。修改 source/domains.json 后执行 python3 scripts/generate.py 并提交生成文件。FlClash 脚本需要将 rule-providers 与 rules 写入最终配置，单独添加 YAML 不一定适用于脚本模式。
-
-参考语法：https://wiki.metacubex.one/config/rule-providers/ 和 https://nsloon.app/
+- 公开仓库才可直接匿名下载上述 Raw URL。
+- 修改 `source/domains.json` 后，可直接推送到 GitHub 由 Actions 自动生成，或本地运行 `python3 scripts/generate.py` 生成并提交。
+- 参考语法：https://wiki.metacubex.one/config/rule-providers/ 和 https://nsloon.app/
