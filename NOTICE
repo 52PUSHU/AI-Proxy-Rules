@@ -1,0 +1,46 @@
+Third-party rule data
+=====================
+
+AdvertisingLite, YouTube, Apple, AppleProxy, TikTok, and ChinaMaxNoIP are
+derived from blackmatrix7/ios_rule_script:
+
+https://github.com/blackmatrix7/ios_rule_script
+
+Those upstream files are distributed under the GNU General Public License,
+version 2. The license text copied from that repository is licenses/GPL-2.0.txt.
+This repository distributes modified versions of those rule files under the
+same license. Source URLs, the upstream commit, and rule counts are recorded
+in source/upstream/manifest.json.
+
+Local modifications:
+
+- Each Loon `.list` is merged with its `*_Domain.list`, when one exists, and
+  written as concrete DOMAIN, DOMAIN-SUFFIX, DOMAIN-KEYWORD, USER-AGENT,
+  URL-REGEX, and IP-CIDR lines. Outputs do not use DOMAIN-SET stubs.
+- ChinaMaxNoIP drops IP-CIDR, IP-CIDR6, and GEOIP rules. DOMAIN-SUFFIX,cn may
+  still appear there. CNFallback keeps GEOIP,CN,no-resolve and is loaded last.
+- YouTubeX combines the upstream YouTube list with this repository's X/Twitter
+  rules. youtubei.googleapis.com, youtube.googleapis.com,
+  youtubeembeddedplayer.googleapis.com, wide-youtube.l.google.com, and
+  youtube-ui.l.google.com stay exact DOMAIN rules. Upstream YouTube contains
+  DOMAIN-SUFFIX rules for gvt1.com and gvt2.com; those suffixes are removed
+  from YouTubeX because the names also serve Play and Chrome updates. The
+  untouched snapshot remains in source/upstream/YouTube.list. ChinaMaxNoIP
+  still has the few exact gvt hostnames that upstream already published in
+  the domestic list; they are not copied into YouTubeX.
+- Mihomo copies omit USER-AGENT and URL-REGEX. Classical rule-providers do not
+  support those types. Loon copies keep them.
+- AdvertisingLite keeps its URL-REGEX rules for Loon. Matching those rules on
+  HTTPS requires MITM. Loon/AdvertisingLite_MITM.plugin is the upstream hint
+  and is only a hostname list, not a complete configuration.
+- The former Copilot.list domains were merged into AI. There is no separate
+  Copilot ruleset.
+- blackmatrix7 Global and Netflix are not included.
+
+Lists maintained in source/domains.json (the AI services, AppleAI, Microsoft365,
+CNFallback, and the X/Twitter entries) are original to this repository. YouTubeX
+mixes those entries with the GPL YouTube list, so the generated YouTubeX files
+are covered by GPL-2.0-only.
+
+Refresh upstream snapshots with `python3 scripts/sync_upstream.py`, then rebuild
+outputs with `python3 scripts/generate.py`.

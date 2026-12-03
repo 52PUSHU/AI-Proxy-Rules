@@ -1,0 +1,72 @@
+{
+  "upstream": "https://github.com/blackmatrix7/ios_rule_script",
+  "license": "GPL-2.0-only",
+  "license_file": "licenses/GPL-2.0.txt",
+  "commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
+  "retrieved": "2026-12-03",
+  "sets": {
+    "AdvertisingLite": {
+      "sources": [
+        "rule/Loon/AdvertisingLite/AdvertisingLite.list",
+        "rule/Loon/AdvertisingLite/AdvertisingLite_Domain.list"
+      ],
+      "updated": "2025-12-08 02:03:37",
+      "rules": 38068,
+      "dropped_types": []
+    },
+    "YouTube": {
+      "sources": [
+        "rule/Loon/YouTube/YouTube.list"
+      ],
+      "updated": "2025-06-06 09:15:09",
+      "rules": 190,
+      "dropped_types": []
+    },
+    "Apple": {
+      "sources": [
+        "rule/Loon/Apple/Apple.list",
+        "rule/Loon/Apple/Apple_Domain.list"
+      ],
+      "updated": "2026-10-26 04:15:00",
+      "rules": 1602,
+      "dropped_types": []
+    },
+    "AppleProxy": {
+      "sources": [
+        "rule/Loon/AppleProxy/AppleProxy.list"
+      ],
+      "updated": "2025-06-06 09:17:01",
+      "rules": 44,
+      "dropped_types": []
+    },
+    "TikTok": {
+      "sources": [
+        "rule/Loon/TikTok/TikTok.list"
+      ],
+      "updated": "2026-10-16 04:51:01",
+      "rules": 35,
+      "dropped_types": []
+    },
+    "ChinaMaxNoIP": {
+      "sources": [
+        "rule/Loon/ChinaMaxNoIP/ChinaMaxNoIP.list",
+        "rule/Loon/ChinaMaxNoIP/ChinaMaxNoIP_Domain.list"
+      ],
+      "updated": "2026-10-28 05:43:26",
+      "rules": 110229,
+      "dropped_types": [
+        "IP-CIDR",
+        "IP-CIDR6",
+        "GEOIP"
+      ]
+    },
+    "AdvertisingLite_MITM": {
+      "sources": [
+        "rule/Loon/AdvertisingLite/AdvertisingLite_MITM.plugin"
+      ],
+      "updated": "",
+      "rules": 0,
+      "dropped_types": []
+    }
+  }
+}

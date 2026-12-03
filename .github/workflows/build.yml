@@ -2,8 +2,9 @@ name: Generate rules
 on:
   push:
     paths:
-      - source/domains.json
-      - scripts/generate.py
+      - source/**
+      - scripts/**
+      - tests/**
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/generate.py
+      - run: python3 -m unittest discover -s tests -v
       - name: Commit generated rules
         run: |
           git config user.name "github-actions[bot]"

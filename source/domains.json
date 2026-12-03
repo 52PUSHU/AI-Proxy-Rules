@@ -37,6 +37,11 @@
     "githubusercontent.com",
     "githubassets.com",
     "githubcopilot.com",
+    "copilot.microsoft.com",
+    "copilot.cloud.microsoft",
+    "m365.cloud.microsoft",
+    "sydney.bing.com",
+    "edgeservices.bing.com",
     "cursor.com",
     "cursor.sh",
     "cursor.so",
@@ -137,12 +142,5 @@
     "msauth.net",
     "msftauth.net",
     "teams.microsoft.com"
-  ],
-  "Copilot": [
-    "copilot.cloud.microsoft",
-    "m365.cloud.microsoft",
-    "copilot.microsoft.com",
-    "sydney.bing.com",
-    "edgeservices.bing.com"
   ]
 }
