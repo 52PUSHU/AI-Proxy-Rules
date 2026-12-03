@@ -1,5 +1,9 @@
 payload:
+  - 'DOMAIN,wide-youtube.l.google.com'
+  - 'DOMAIN,youtube-ui.l.google.com'
+  - 'DOMAIN,youtube.googleapis.com'
   - 'DOMAIN,youtubei.googleapis.com'
+  - 'DOMAIN-SUFFIX,ggpht.com'
   - 'DOMAIN-SUFFIX,googlevideo.com'
   - 'DOMAIN-SUFFIX,periscope.tv'
   - 'DOMAIN-SUFFIX,pscp.tv'

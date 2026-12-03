@@ -6,8 +6,8 @@
 
 | 规则集 | 说明 |
 |---|---|
-| `AI` | 主流 AI 工具、Google 全家桶、GitHub、Cursor/Windsurf 等（为兼容现有 Mihomo 配置仍保留基础 YouTube/X 域名） |
-| `YouTubeX` | YouTube（含 `youtubei.googleapis.com`）与 X/Twitter 独立分流；在 Loon 中放在 `AI` 之前可实现单独走指定线路 |
+| `AI` | 主流 AI 工具、Google 全家桶、GitHub、Cursor/Windsurf 等。Loon 的 `AI.list` 不再重复 YouTubeX 已有域名；Mihomo 的 `AI.yaml` 仍保留基础 YouTube/X 域名，兼容只加载 AI 规则集的配置 |
+| `YouTubeX` | YouTube 与 X/Twitter 独立分流。含精确域名 `youtubei.googleapis.com`、`youtube.googleapis.com`、`wide-youtube.l.google.com`、`youtube-ui.l.google.com`，以及图片域名 `ggpht.com`。不含 `x.ai` / Grok，也不含 `gvt1.com`。在 Loon 中必须放在 `AI` 之前并保持启用 |
 | `AppleAI` | Apple Intelligence、Siri 与 Private Cloud Compute（不含 `mzstatic.com`，避免 CDN 走代理） |
 | `Copilot` | Microsoft Copilot / Bing AI 可选规则集（若与 `Microsoft365` 同用，放在其之前） |
 | `Microsoft365` | Microsoft 365 / Teams / Outlook 等办公直连或独立分流规则 |
@@ -15,7 +15,7 @@
 
 ## Loon
 
-在 `[Remote Rule]` 中按优先级从上到下引入（去广告放最顶，`YouTubeX` 必须在 `AI` 之前，`CNFallback` 放在最底）：
+在 `[Remote Rule]` 中按优先级从上到下引入（去广告放最顶，`YouTubeX` 必须在 `AI` 之前且保持启用，`CNFallback` 放在最底）：
 
 ```ini
 https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/YouTubeX.list, policy=YouTube与X, tag=YouTubeX, enabled=true
@@ -57,3 +57,9 @@ rules:
 - 公开仓库才可直接匿名下载上述 Raw URL。
 - 修改 `source/domains.json` 后，可直接推送到 GitHub 由 Actions 自动生成，或本地运行 `python3 scripts/generate.py` 生成并提交。
 - 参考语法：https://wiki.metacubex.one/config/rule-providers/ 和 https://nsloon.app/
+- 生成 Loon `AI.list` 时会去掉与 YouTubeX 完全相同的规则，避免 YouTubeX 远程规则缺失或关闭时，`youtube.com`、`x.com`、`ggpht.com` 等改走 AI工具。Mihomo `AI.yaml` 仍保留这些域名：上面的 Mihomo 示例只加载 `AI.yaml`，不加载 `YouTubeX.yaml`。
+- `x.ai`、`xai.com`、`grok.com`、`grokipedia.com` 只属于 AI，不要放进 YouTubeX。
+- `youtubei.googleapis.com`、`youtube.googleapis.com`、`wide-youtube.l.google.com`、`youtube-ui.l.google.com` 使用精确 `DOMAIN`，避免把其它 Google API 卷进 YouTubeX。`google.com` 与 `googleapis.com` 后缀仍留在两边的 AI 规则中（Gemini 和其它 Google API 依赖它们）。因此这三个 YouTube 主机只有在 YouTubeX 排在 AI 之前且启用时才会走 YouTube与X；YouTubeX 未生效时，它们仍会被 AI 的 Google 后缀命中。
+- 不收录 `gvt1.com`。Google 文档把它用于 Play 商店下载和 Chrome 更新（例如 `edgedl.me.gvt1.com`），不是 YouTube 专用。
+- `ggpht.com` 覆盖 YouTube 头像和缩略图（如 `yt3.ggpht.com`）。它写入 YouTubeX，并保留在 Mihomo 的 AI 中；Loon 的 AI 不保留。该后缀也会匹配 Play / Chrome 网上应用店使用的 `lh*.ggpht.com`。
+- `yt3.googleusercontent.com` 仍会被 AI 的 `googleusercontent.com` 后缀命中。这次没有为它单列精确规则。不要把整个 `googleusercontent.com` 挪进 YouTubeX，否则会带上 Photos、Play 等其它用户内容。

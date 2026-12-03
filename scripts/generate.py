@@ -34,18 +34,86 @@ def sort_key(rule: str) -> tuple[int, str]:
     return (RULE_ORDER[rule_type], rest)
 
 
+# Loon loads YouTubeX before AI and assigns them to different policies.
+# Drop identical rules from Loon's AI list so a missing or disabled YouTubeX
+# remote rule cannot send those hosts to the AI policy. Mihomo's documented
+# config loads only AI, so the same rules stay in Mihomo/AI.yaml.
+LOON_OMIT_DUPLICATE_OF = {"AI": "YouTubeX"}
+
+AI_ONLY = (
+    "DOMAIN-SUFFIX,x.ai",
+    "DOMAIN-SUFFIX,xai.com",
+    "DOMAIN-SUFFIX,grok.com",
+    "DOMAIN-SUFFIX,grokipedia.com",
+    "DOMAIN-SUFFIX,google.com",
+    "DOMAIN-SUFFIX,googleapis.com",
+)
+
+YOUTUBEX_REQUIRED = (
+    "DOMAIN,youtubei.googleapis.com",
+    "DOMAIN,youtube.googleapis.com",
+    "DOMAIN,wide-youtube.l.google.com",
+    "DOMAIN,youtube-ui.l.google.com",
+    "DOMAIN-SUFFIX,ggpht.com",
+)
+
+
+def render(folder: str, rules: list[str]) -> str:
+    if folder == "Loon":
+        return "".join(f"{rule}\n" for rule in rules)
+    if folder == "Mihomo":
+        return "payload:\n" + "".join(f"  - '{rule}'\n" for rule in rules)
+    raise ValueError(folder)
+
+
+def loon_rules(name: str, normalized: dict[str, list[str]]) -> list[str]:
+    rules = normalized[name]
+    source = LOON_OMIT_DUPLICATE_OF.get(name)
+    if not source:
+        return rules
+    banned = set(normalized[source])
+    return [rule for rule in rules if rule not in banned]
+
+
+def check_invariants(normalized: dict[str, list[str]], loon: dict[str, list[str]]) -> None:
+    youtube_x = set(normalized["YouTubeX"])
+    ai = set(normalized["AI"])
+    loon_ai = set(loon["AI"])
+    missing = [rule for rule in YOUTUBEX_REQUIRED if rule not in youtube_x]
+    if missing:
+        raise SystemExit(f"YouTubeX missing required rules: {missing}")
+    if any("gvt1.com" in rule for rules in normalized.values() for rule in rules):
+        raise SystemExit("gvt1.com must not be added; it also serves Chrome and Play updates")
+    for rule in AI_ONLY:
+        if rule not in ai or rule not in loon_ai:
+            raise SystemExit(f"{rule} must stay in both AI outputs")
+        if rule in youtube_x:
+            raise SystemExit(f"{rule} must stay out of YouTubeX")
+    overlap = sorted(youtube_x & loon_ai)
+    if overlap:
+        raise SystemExit(f"Loon AI still repeats YouTubeX rules: {overlap}")
+    for rule in ("DOMAIN-SUFFIX,youtube.com", "DOMAIN-SUFFIX,x.com", "DOMAIN-SUFFIX,ggpht.com"):
+        if rule not in ai:
+            raise SystemExit(f"{rule} must stay in Mihomo AI for configs that only load AI.yaml")
+
+
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     data = json.loads((root / "source/domains.json").read_text(encoding="utf-8"))
-    for name, entries in data.items():
-        rules = sorted({normalize_entry(e) for e in entries}, key=sort_key)
-        for folder, ext, content in [
-            ("Loon", "list", "".join(f"{r}\n" for r in rules)),
-            ("Mihomo", "yaml", "payload:\n" + "".join(f"  - '{r}'\n" for r in rules)),
-        ]:
+    normalized = {
+        name: sorted({normalize_entry(entry) for entry in entries}, key=sort_key)
+        for name, entries in data.items()
+    }
+    loon = {name: loon_rules(name, normalized) for name in normalized}
+    check_invariants(normalized, loon)
+    for name in normalized:
+        for folder, ext, rules in (
+            ("Loon", "list", loon[name]),
+            ("Mihomo", "yaml", normalized[name]),
+        ):
             target = root / folder / f"{name}.{ext}"
             target.parent.mkdir(exist_ok=True)
-            target.write_text(content, encoding="utf-8")
+            target.write_text(render(folder, rules), encoding="utf-8")
 
 
 if __name__ == "__main__":

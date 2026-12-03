@@ -32,7 +32,6 @@ DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.dev
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleusercontent.com
-DOMAIN-SUFFIX,googlevideo.com
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,groq.com
@@ -70,19 +69,12 @@ DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
-DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,together.ai
-DOMAIN-SUFFIX,twimg.com
-DOMAIN-SUFFIX,twitter.com
 DOMAIN-SUFFIX,udio.com
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,windsurf.com
 DOMAIN-SUFFIX,x.ai
-DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,xai.com
 DOMAIN-SUFFIX,you.com
-DOMAIN-SUFFIX,youtu.be
-DOMAIN-SUFFIX,youtube.com
-DOMAIN-SUFFIX,ytimg.com
 DOMAIN-KEYWORD,cursorvm
 DOMAIN-KEYWORD,openai

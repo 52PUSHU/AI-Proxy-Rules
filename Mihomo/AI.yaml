@@ -25,6 +25,7 @@ payload:
   - 'DOMAIN-SUFFIX,featuregates.org'
   - 'DOMAIN-SUFFIX,fireworks.ai'
   - 'DOMAIN-SUFFIX,gemini.google'
+  - 'DOMAIN-SUFFIX,ggpht.com'
   - 'DOMAIN-SUFFIX,github.com'
   - 'DOMAIN-SUFFIX,githubassets.com'
   - 'DOMAIN-SUFFIX,githubcopilot.com'
