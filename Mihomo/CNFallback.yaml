@@ -1,3 +1,9 @@
+# Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
+# https://github.com/blackmatrix7/ios_rule_script
+# See NOTICE for attribution and local modifications.
+# Maintained in source/domains.json. GEOIP,CN stays here even if DOMAIN-SUFFIX,cn is also in ChinaMaxNoIP.
+# USER-AGENT and URL-REGEX are omitted; Mihomo classical rule-providers do not support them.
+
 payload:
   - 'DOMAIN-SUFFIX,cn'
   - 'GEOIP,CN,no-resolve'

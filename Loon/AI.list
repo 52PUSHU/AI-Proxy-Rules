@@ -1,3 +1,8 @@
+# Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
+# https://github.com/blackmatrix7/ios_rule_script
+# See NOTICE for attribution and local modifications.
+# Maintained in source/domains.json, including the former Copilot.list domains. YouTubeX rules are not repeated here.
+
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,antigravity-hub-auto-updater-974169037036.us-central1.run.app
 DOMAIN-SUFFIX,antigravity.google
@@ -12,6 +17,8 @@ DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,codeium.com
 DOMAIN-SUFFIX,cohere.ai
 DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,copilot.cloud.microsoft
+DOMAIN-SUFFIX,copilot.microsoft.com
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
@@ -20,6 +27,7 @@ DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,deepl.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,edgeservices.bing.com
 DOMAIN-SUFFIX,elevenlabs.io
 DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,fireworks.ai
@@ -32,7 +40,6 @@ DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.dev
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleusercontent.com
-DOMAIN-SUFFIX,googlevideo.com
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,groq.com
@@ -47,6 +54,7 @@ DOMAIN-SUFFIX,jasper.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,leonardo.ai
 DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,m365.cloud.microsoft
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,midjourney.com
 DOMAIN-SUFFIX,mistral.ai
@@ -70,19 +78,13 @@ DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
-DOMAIN-SUFFIX,t.co
+DOMAIN-SUFFIX,sydney.bing.com
 DOMAIN-SUFFIX,together.ai
-DOMAIN-SUFFIX,twimg.com
-DOMAIN-SUFFIX,twitter.com
 DOMAIN-SUFFIX,udio.com
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,windsurf.com
 DOMAIN-SUFFIX,x.ai
-DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,xai.com
 DOMAIN-SUFFIX,you.com
-DOMAIN-SUFFIX,youtu.be
-DOMAIN-SUFFIX,youtube.com
-DOMAIN-SUFFIX,ytimg.com
 DOMAIN-KEYWORD,cursorvm
 DOMAIN-KEYWORD,openai

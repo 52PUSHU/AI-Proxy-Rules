@@ -1,3 +1,8 @@
+# Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
+# https://github.com/blackmatrix7/ios_rule_script
+# See NOTICE for attribution and local modifications.
+# Maintained in source/domains.json. Load before AppleProxy and Apple.
+
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-dns.net
 DOMAIN-SUFFIX,apple-relay.akamaized.net

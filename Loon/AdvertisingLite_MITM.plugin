@@ -1,0 +1,9 @@
+# Upstream: blackmatrix7/ios_rule_script rule/Loon/AdvertisingLite/AdvertisingLite_MITM.plugin
+# License: GPL-2.0-only. See NOTICE.
+#!name=AdvertisingLite MITM (2)
+#!desc=最后更新时间 2025-06-06 09:12:45
+#!author=blackmatrix7
+#!repo=https://github.com/blackmatrix7/ios_rule_script
+
+[MITM]
+hostname = cdn-1rtb.caiyunapp.com,goblin.hupu.com

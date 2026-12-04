@@ -1,3 +1,8 @@
+# Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
+# https://github.com/blackmatrix7/ios_rule_script
+# See NOTICE for attribution and local modifications.
+# Maintained in source/domains.json. Optional; not part of the default load order.
+
 DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,microsoft365.com
 DOMAIN-SUFFIX,microsoftonline.com

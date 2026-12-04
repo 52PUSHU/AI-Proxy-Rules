@@ -1,37 +1,67 @@
 # AI-Proxy-Rules
 
-统一维护 Loon 和 Mihomo 的候选域名规则。仅包含公开服务域名与通用分流规则，不包含任何节点、订阅链接或个人隐私信息。
+统一维护 Loon 和 Mihomo 的分流规则。只包含公开服务域名和通用规则，不包含节点、订阅链接或个人站点。
 
-## 规则集清单
+部分规则改编自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（GPL-2.0）。出处、修改点和许可证见 `NOTICE`。下面的订阅地址都指向本仓库，不再引用 blackmatrix7 的 Global 或 Netflix。
 
-| 规则集 | 说明 |
-|---|---|
-| `AI` | 主流 AI 工具、Google 全家桶、GitHub、Cursor/Windsurf 等（为兼容现有 Mihomo 配置仍保留基础 YouTube/X 域名） |
-| `YouTubeX` | YouTube（含 `youtubei.googleapis.com`）与 X/Twitter 独立分流；在 Loon 中放在 `AI` 之前可实现单独走指定线路 |
-| `AppleAI` | Apple Intelligence、Siri 与 Private Cloud Compute（不含 `mzstatic.com`，避免 CDN 走代理） |
-| `Copilot` | Microsoft Copilot / Bing AI 可选规则集（若与 `Microsoft365` 同用，放在其之前） |
-| `Microsoft365` | Microsoft 365 / Teams / Outlook 等办公直连或独立分流规则 |
-| `CNFallback` | 国内兜底规则（`DOMAIN-SUFFIX,cn` + `GEOIP,CN,no-resolve`），放在 `[Remote Rule]` 末尾、`FINAL` 之前 |
+## 加载顺序
+
+从上到下匹配。`YouTubeX` 必须在 `AI` 之前且保持启用。`Apple` 必须在 `AppleAI` 和 `AppleProxy` 之后。`CNFallback` 放在最后，再交给最终代理策略（替代 Global）。
+
+| 顺序 | 规则集 | 策略 | 说明 |
+|---|---|---|---|
+| 1 | `AdvertisingLite` | `REJECT` | 去广告。含 URL-REGEX，HTTPS 建议配合 MITM |
+| 2 | `YouTubeX` | `YouTube与X` | YouTube、X/Twitter，以及精确的 YouTube Google 主机 |
+| 3 | `AI` | `AI工具` | AI 与 Google。已包含原先的 Copilot 域名，不再单独订阅 Copilot |
+| 4 | `AppleAI` | `AI工具` | Apple Intelligence / Siri / Private Cloud Compute |
+| 5 | `AppleProxy` | `PROXY` | App Store、iTunes、TestFlight、News、Developer 等需要代理的 Apple 服务 |
+| 6 | `Apple` | `DIRECT` | 其余 Apple 服务直连 |
+| 7 | `TikTok` | `PROXY` | TikTok |
+| 8 | `ChinaMaxNoIP` | `DIRECT` | 国内域名全集，不含 IP-CIDR |
+| 9 | `CNFallback` | `DIRECT` | `DOMAIN-SUFFIX,cn` 与 `GEOIP,CN,no-resolve` |
+
+`Microsoft365` 仍单独生成，供需要办公直连时选用，不在默认顺序里。
 
 ## Loon
 
-在 `[Remote Rule]` 中按优先级从上到下引入（去广告放最顶，`YouTubeX` 必须在 `AI` 之前，`CNFallback` 放在最底）：
+在 `[Remote Rule]` 中按上表引入。远程规则之后设置 `FINAL,PROXY`（或你的代理策略）。
 
 ```ini
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AdvertisingLite.list, policy=REJECT, tag=AdvertisingLite, enabled=true
 https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/YouTubeX.list, policy=YouTube与X, tag=YouTubeX, enabled=true
 https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AI.list, policy=AI工具, tag=AI, enabled=true
-https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/Copilot.list, policy=AI工具, tag=Copilot, enabled=true
 https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AppleAI.list, policy=AI工具, tag=AppleAI, enabled=true
-# ... 其他规则（Apple 直连、流媒体、ChinaMaxNoIP、Global 等）...
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/AppleProxy.list, policy=PROXY, tag=AppleProxy, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/Apple.list, policy=DIRECT, tag=Apple, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/TikTok.list, policy=PROXY, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/ChinaMaxNoIP.list, policy=DIRECT, tag=ChinaMaxNoIP, enabled=true
 https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/CNFallback.list, policy=DIRECT, tag=CNFallback, enabled=true
 ```
 
+`AdvertisingLite` 里的 URL-REGEX 在 HTTPS 上需要 MITM 才会命中。可参考 `Loon/AdvertisingLite_MITM.plugin`（只包含上游给出的 hostname，不是完整配置）。
+
 ## Mihomo
 
-将以下配置合并到现有配置，不要删除节点及代理组：
+将以下配置合并到现有配置，不要删除节点和代理组。`YouTubeX` 必须写在 `AI` 之前。`REJECT` 和 `DIRECT` 是内置策略；`PROXY`、`YouTube与X`、`AI工具` 需要在 `proxy-groups` 中存在，名字可按自己的组名修改，但顺序不要变。
+
+Mihomo 古典规则集不支持 `USER-AGENT` 和 `URL-REGEX`，所以对应文件里没有这两类规则。域名和 IP 规则与 Loon 一致。
 
 ```yaml
 rule-providers:
+  AdvertisingLite:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/AdvertisingLite.yaml
+    path: ./ruleset/advertisinglite.yaml
+    interval: 86400
+  YouTubeX:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/YouTubeX.yaml
+    path: ./ruleset/youtubex.yaml
+    interval: 86400
   AI:
     type: http
     behavior: classical
@@ -39,21 +69,71 @@ rule-providers:
     url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/AI.yaml
     path: ./ruleset/ai.yaml
     interval: 86400
-  Microsoft365:
+  AppleAI:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/Microsoft365.yaml
-    path: ./ruleset/microsoft365.yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/AppleAI.yaml
+    path: ./ruleset/appleai.yaml
+    interval: 86400
+  AppleProxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/AppleProxy.yaml
+    path: ./ruleset/appleproxy.yaml
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/Apple.yaml
+    path: ./ruleset/apple.yaml
+    interval: 86400
+  TikTok:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/TikTok.yaml
+    path: ./ruleset/tiktok.yaml
+    interval: 86400
+  ChinaMaxNoIP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/ChinaMaxNoIP.yaml
+    path: ./ruleset/chinamaxnoip.yaml
+    interval: 86400
+  CNFallback:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Mihomo/CNFallback.yaml
+    path: ./ruleset/cnfallback.yaml
     interval: 86400
 rules:
-  - RULE-SET,Microsoft365,DIRECT
-  - RULE-SET,AI,AI-PROXY
-  - MATCH,DIRECT
+  - RULE-SET,AdvertisingLite,REJECT
+  - RULE-SET,YouTubeX,YouTube与X
+  - RULE-SET,AI,AI工具
+  - RULE-SET,AppleAI,AI工具
+  - RULE-SET,AppleProxy,PROXY
+  - RULE-SET,Apple,DIRECT
+  - RULE-SET,TikTok,PROXY
+  - RULE-SET,ChinaMaxNoIP,DIRECT
+  - RULE-SET,CNFallback,DIRECT
+  - MATCH,PROXY
 ```
 
 ## 维护说明
 
 - 公开仓库才可直接匿名下载上述 Raw URL。
-- 修改 `source/domains.json` 后，可直接推送到 GitHub 由 Actions 自动生成，或本地运行 `python3 scripts/generate.py` 生成并提交。
+- 小规则集在 `source/domains.json`。上游快照在 `source/upstream/`，由 `python3 scripts/sync_upstream.py` 从 blackmatrix7 的 Loon 列表和 `*_Domain.list` 合并生成。
+- 修改域名或快照后运行 `python3 scripts/generate.py`，再运行 `python3 -m unittest discover -s tests -v`。
 - 参考语法：https://wiki.metacubex.one/config/rule-providers/ 和 https://nsloon.app/
+- 生成 Loon `AI.list` 和 Mihomo `AI.yaml` 时都会去掉与 YouTubeX 完全相同的规则。`youtube.com`、`x.com`、`ggpht.com` 等只存在于 YouTubeX。
+- `x.ai`、`xai.com`、`grok.com`、`grokipedia.com` 只属于 AI，不要放进 YouTubeX。
+- `youtubei.googleapis.com`、`youtube.googleapis.com`、`youtubeembeddedplayer.googleapis.com`、`wide-youtube.l.google.com`、`youtube-ui.l.google.com` 使用精确 `DOMAIN`，避免把其它 Google API 卷进 YouTubeX。`google.com` 与 `googleapis.com` 后缀仍留在 AI 中。YouTubeX 未生效时，这三个 `l.google.com` / `googleapis.com` 主机仍会被 AI 的 Google 后缀命中。
+- 不收录 `gvt1.com` 和 `gvt2.com`。它们同时用于 Play 商店下载和 Chrome 更新。
+- `ggpht.com` 只写入 YouTubeX。该后缀也会匹配 Play / Chrome 网上应用店使用的 `lh*.ggpht.com`。
+- `yt3.googleusercontent.com` 仍会被 AI 的 `googleusercontent.com` 后缀命中。不要把整个 `googleusercontent.com` 挪进 YouTubeX。
+- `ChinaMaxNoIP` 可能已经包含 `DOMAIN-SUFFIX,cn`。`CNFallback` 仍保留这一条和 `GEOIP,CN,no-resolve`，并放在最后。
