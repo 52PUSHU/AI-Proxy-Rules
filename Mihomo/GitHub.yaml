@@ -1,0 +1,32 @@
+# Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
+# https://github.com/blackmatrix7/ios_rule_script
+# See NOTICE for attribution and local modifications.
+# Upstream GitHub list. githubcopilot.com and DOMAIN-KEYWORD,github are omitted so Copilot stays on the AI policy. npm hosts and github-avatars.oss-cn-hongkong.aliyuncs.com are omitted. Load after AdvertisingLite and before AI.
+# USER-AGENT and URL-REGEX are omitted; Mihomo classical rule-providers do not support them.
+
+payload:
+  - 'DOMAIN-SUFFIX,atom.io'
+  - 'DOMAIN-SUFFIX,dependabot.com'
+  - 'DOMAIN-SUFFIX,ghcr.io'
+  - 'DOMAIN-SUFFIX,git.io'
+  - 'DOMAIN-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net'
+  - 'DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com'
+  - 'DOMAIN-SUFFIX,github.blog'
+  - 'DOMAIN-SUFFIX,github.com'
+  - 'DOMAIN-SUFFIX,github.community'
+  - 'DOMAIN-SUFFIX,github.dev'
+  - 'DOMAIN-SUFFIX,github.io'
+  - 'DOMAIN-SUFFIX,githubapp.com'
+  - 'DOMAIN-SUFFIX,githubassets.com'
+  - 'DOMAIN-SUFFIX,githubhackathon.com'
+  - 'DOMAIN-SUFFIX,githubnext.com'
+  - 'DOMAIN-SUFFIX,githubpreview.dev'
+  - 'DOMAIN-SUFFIX,githubstatus.com'
+  - 'DOMAIN-SUFFIX,githubuniverse.com'
+  - 'DOMAIN-SUFFIX,githubusercontent.com'
+  - 'DOMAIN-SUFFIX,myoctocat.com'
+  - 'DOMAIN-SUFFIX,opensource.guide'
+  - 'DOMAIN-SUFFIX,rawgit.com'
+  - 'DOMAIN-SUFFIX,rawgithub.com'
+  - 'DOMAIN-SUFFIX,repo.new'
+  - 'DOMAIN-SUFFIX,thegithubshop.com'

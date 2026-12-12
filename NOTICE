@@ -1,8 +1,8 @@
 Third-party rule data
 =====================
 
-AdvertisingLite, YouTube, Apple, AppleProxy, TikTok, and ChinaMaxNoIP are
-derived from blackmatrix7/ios_rule_script:
+AdvertisingLite, YouTube, Apple, AppleProxy, TikTok, ChinaMaxNoIP, GitHub, and
+Telegram are derived from blackmatrix7/ios_rule_script:
 
 https://github.com/blackmatrix7/ios_rule_script
 
@@ -35,6 +35,17 @@ Local modifications:
   and is only a hostname list, not a complete configuration.
 - The former Copilot.list domains were merged into AI. There is no separate
   Copilot ruleset.
+- GitHub publishes the upstream GitHub list except DOMAIN-SUFFIX,githubcopilot.com
+  and DOMAIN-KEYWORD,github (that keyword matches githubcopilot.com), plus
+  DOMAIN-SUFFIX,npm.community, DOMAIN-SUFFIX,npmjs.com, DOMAIN-SUFFIX,npmjs.org,
+  and DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com. The full
+  snapshot stays in source/upstream/GitHub.list. github.com,
+  githubusercontent.com, githubassets.com, and githubcopilot.com also remain
+  in the AI list. collector-cdn.github.com stays in AdvertisingLite.
+  Load AdvertisingLite first and GitHub before AI. Published files have no
+  policy name.
+- Telegram publishes the upstream Telegram list, including IP-CIDR, IP-CIDR6,
+  and IP-ASN with no-resolve. Load it before CNFallback.
 - blackmatrix7 Global and Netflix are not included.
 
 Lists maintained in source/domains.json (the AI services, AppleAI, Microsoft365,

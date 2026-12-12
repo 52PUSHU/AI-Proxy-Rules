@@ -47,6 +47,22 @@
       "rules": 35,
       "dropped_types": []
     },
+    "GitHub": {
+      "sources": [
+        "rule/Loon/GitHub/GitHub.list"
+      ],
+      "updated": "2025-06-12 02:06:19",
+      "rules": 31,
+      "dropped_types": []
+    },
+    "Telegram": {
+      "sources": [
+        "rule/Loon/Telegram/Telegram.list"
+      ],
+      "updated": "2025-09-10 02:08:26",
+      "rules": 40,
+      "dropped_types": []
+    },
     "ChinaMaxNoIP": {
       "sources": [
         "rule/Loon/ChinaMaxNoIP/ChinaMaxNoIP.list",
