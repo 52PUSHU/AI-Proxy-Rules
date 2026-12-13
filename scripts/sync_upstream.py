@@ -59,6 +59,18 @@ SETS = {
         "drop_types": [],
         "min_rules": 20,
     },
+    "GitHub": {
+        "list": "rule/Loon/GitHub/GitHub.list",
+        "domain": None,
+        "drop_types": [],
+        "min_rules": 25,
+    },
+    "Telegram": {
+        "list": "rule/Loon/Telegram/Telegram.list",
+        "domain": None,
+        "drop_types": [],
+        "min_rules": 35,
+    },
     "ChinaMaxNoIP": {
         "list": "rule/Loon/ChinaMaxNoIP/ChinaMaxNoIP.list",
         "domain": "rule/Loon/ChinaMaxNoIP/ChinaMaxNoIP_Domain.list",

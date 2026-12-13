@@ -9,6 +9,8 @@ from scripts.rulelib import MIHOMO_SKIP, load_output_rules
 LOAD_ORDER = [
     "AdvertisingLite",
     "YouTubeX",
+    "GitHub",
+    "Telegram",
     "AI",
     "AppleAI",
     "AppleProxy",
@@ -17,6 +19,15 @@ LOAD_ORDER = [
     "ChinaMaxNoIP",
     "CNFallback",
 ]
+
+GITHUB_OMIT = {
+    "DOMAIN-SUFFIX,githubcopilot.com",
+    "DOMAIN-KEYWORD,github",
+    "DOMAIN-SUFFIX,npm.community",
+    "DOMAIN-SUFFIX,npmjs.com",
+    "DOMAIN-SUFFIX,npmjs.org",
+    "DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com",
+}
 
 
 def rules(folder: str, name: str) -> list[str]:
@@ -43,6 +54,14 @@ class RuleTests(unittest.TestCase):
         self.assertIn("YouTube与X", loon)
         self.assertLess(loon.find("AppleAI.list"), loon.find("AppleProxy.list"))
         self.assertLess(loon.find("AppleProxy.list"), loon.find("Apple.list"))
+        self.assertLess(loon.find("AdvertisingLite.list"), loon.find("GitHub.list"))
+        self.assertLess(loon.find("GitHub.list"), loon.find("AI.list"))
+        self.assertLess(loon.find("Telegram.list"), loon.find("CNFallback.list"))
+        self.assertIn("代理选择", loon)
+        self.assertIn("代理选择", mihomo)
+        self.assertIn("collector-cdn.github.com", usage)
+        self.assertIn("githubcopilot.com", usage)
+        self.assertIn("策略由订阅者", usage)
 
     def assert_order(self, text: str, folder: str, ext: str) -> None:
         cursor = 0
@@ -91,6 +110,48 @@ class RuleTests(unittest.TestCase):
             ):
                 self.assertIn(rule, ai)
                 self.assertNotIn(rule, youtube)
+
+    def test_github_and_telegram(self) -> None:
+        snapshot = [
+            line.strip()
+            for line in (ROOT / "source" / "upstream" / "GitHub.list").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        for rule in ("DOMAIN-SUFFIX,githubcopilot.com", "DOMAIN-KEYWORD,github"):
+            self.assertIn(rule, snapshot)
+        for folder in ("Loon", "Mihomo"):
+            github = rules(folder, "GitHub")
+            telegram = rules(folder, "Telegram")
+            ai = set(rules(folder, "AI"))
+            ads = set(rules(folder, "AdvertisingLite"))
+            self.assertEqual([rule for rule in snapshot if rule not in GITHUB_OMIT], github)
+            for rule in GITHUB_OMIT:
+                self.assertNotIn(rule, github)
+            for rule in (
+                "DOMAIN-SUFFIX,github.com",
+                "DOMAIN-SUFFIX,githubusercontent.com",
+                "DOMAIN-SUFFIX,githubassets.com",
+                "DOMAIN-SUFFIX,githubcopilot.com",
+            ):
+                self.assertIn(rule, ai)
+            self.assertIn("DOMAIN-SUFFIX,github.com", github)
+            self.assertIn("DOMAIN-SUFFIX,githubusercontent.com", github)
+            self.assertIn("DOMAIN-SUFFIX,githubassets.com", github)
+            self.assertNotIn("DOMAIN-SUFFIX,collector-cdn.github.com", github)
+            self.assertIn("DOMAIN-SUFFIX,collector-cdn.github.com", ads)
+            self.assertNotIn("DOMAIN-SUFFIX,x.ai", github)
+            self.assertNotIn("DOMAIN-SUFFIX,grok.com", github)
+            self.assertTrue(all(rule.count(",") == 1 for rule in github))
+            self.assertIn("DOMAIN-SUFFIX,telegram.org", telegram)
+            self.assertIn("DOMAIN-SUFFIX,t.me", telegram)
+            self.assertIn("IP-CIDR,91.108.0.0/16,no-resolve", telegram)
+            self.assertIn("IP-CIDR6,2001:b28:f23c::/47,no-resolve", telegram)
+            self.assertIn("IP-ASN,62041,no-resolve", telegram)
+            ip_rules = [rule for rule in telegram if rule.split(",", 1)[0] in {"IP-CIDR", "IP-CIDR6", "IP-ASN"}]
+            self.assertTrue(ip_rules)
+            self.assertTrue(all(rule.endswith(",no-resolve") for rule in ip_rules))
+            self.assertNotIn("代理选择", "\n".join(github + telegram))
+            self.assertFalse(any("gvt1.com" in rule or "gvt2.com" in rule for rule in github + telegram))
 
     def test_client_parity_and_loon_only_types(self) -> None:
         names = LOAD_ORDER + ["Microsoft365"]

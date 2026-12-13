@@ -41,6 +41,25 @@ COPILOT_IN_AI = (
     "DOMAIN-SUFFIX,edgeservices.bing.com",
 )
 
+# These stay in source/upstream/GitHub.list and are removed from the published set.
+# githubcopilot.com stays on the AI policy. DOMAIN-KEYWORD,github would still match it.
+# The npm hosts and the Aliyun avatar host are outside the prepared GitHub set.
+GITHUB_OMIT = frozenset({
+    "DOMAIN-SUFFIX,githubcopilot.com",
+    "DOMAIN-KEYWORD,github",
+    "DOMAIN-SUFFIX,npm.community",
+    "DOMAIN-SUFFIX,npmjs.com",
+    "DOMAIN-SUFFIX,npmjs.org",
+    "DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com",
+})
+
+GITHUB_STILL_IN_AI = (
+    "DOMAIN-SUFFIX,github.com",
+    "DOMAIN-SUFFIX,githubusercontent.com",
+    "DOMAIN-SUFFIX,githubassets.com",
+    "DOMAIN-SUFFIX,githubcopilot.com",
+)
+
 YOUTUBEX_REQUIRED = (
     "DOMAIN,youtubei.googleapis.com",
     "DOMAIN,youtube.googleapis.com",
@@ -87,6 +106,8 @@ def build_sets(custom: dict[str, list[str]]) -> dict[str, list[str]]:
     sets = {
         "AdvertisingLite": load_snapshot("AdvertisingLite"),
         "YouTubeX": unique_sorted(youtube_custom + youtube_upstream),
+        "GitHub": [rule for rule in load_snapshot("GitHub") if rule not in GITHUB_OMIT],
+        "Telegram": load_snapshot("Telegram"),
         "AI": unique_sorted(custom["AI"]),
         "AppleAI": unique_sorted(custom["AppleAI"]),
         "AppleProxy": load_snapshot("AppleProxy"),
@@ -120,6 +141,34 @@ def check_invariants(sets: dict[str, list[str]]) -> None:
             raise SystemExit(f"{rule} must stay in AI")
         if rule in youtube_x:
             raise SystemExit(f"{rule} must stay out of YouTubeX")
+    github_snapshot = set(load_snapshot("GitHub"))
+    github = set(sets["GitHub"])
+    for rule in ("DOMAIN-SUFFIX,githubcopilot.com", "DOMAIN-KEYWORD,github"):
+        if rule not in github_snapshot:
+            raise SystemExit(f"GitHub snapshot must keep {rule} so the published set can omit it")
+    leaked = sorted(GITHUB_OMIT & github)
+    if leaked:
+        raise SystemExit(f"GitHub must omit: {leaked}")
+    for rule in GITHUB_STILL_IN_AI:
+        if rule not in ai:
+            raise SystemExit(f"{rule} must stay in AI")
+    if "DOMAIN-SUFFIX,collector-cdn.github.com" not in set(sets["AdvertisingLite"]):
+        raise SystemExit("AdvertisingLite must keep collector-cdn.github.com")
+    if "DOMAIN-SUFFIX,collector-cdn.github.com" in github:
+        raise SystemExit("collector-cdn.github.com stays in AdvertisingLite, not GitHub")
+    for rule in (
+        "DOMAIN-SUFFIX,telegram.org",
+        "DOMAIN-SUFFIX,t.me",
+        "IP-CIDR,91.108.0.0/16,no-resolve",
+        "IP-CIDR6,2001:b28:f23c::/47,no-resolve",
+        "IP-ASN,62041,no-resolve",
+    ):
+        if rule not in sets["Telegram"]:
+            raise SystemExit(f"Telegram missing {rule}")
+    for rule in sets["Telegram"]:
+        kind = rule.split(",", 1)[0]
+        if kind in {"IP-CIDR", "IP-CIDR6", "IP-ASN"} and not rule.endswith(",no-resolve"):
+            raise SystemExit(f"Telegram IP rule must keep no-resolve: {rule}")
     overlap = sorted(youtube_x & ai)
     if overlap:
         raise SystemExit(f"AI still repeats YouTubeX rules: {overlap}")
@@ -148,7 +197,9 @@ def header_for(name: str, client: str) -> list[str]:
     notes = {
         "AdvertisingLite": "Merged AdvertisingLite.list with AdvertisingLite_Domain.list. URL-REGEX is kept for Loon; HTTPS matching needs MITM (Loon/AdvertisingLite_MITM.plugin).",
         "YouTubeX": "Upstream YouTube plus this repo's X/Twitter rules. Leak hosts stay exact DOMAIN rules. gvt1.com and gvt2.com are removed.",
-        "AI": "Maintained in source/domains.json, including the former Copilot.list domains. YouTubeX rules are not repeated here.",
+        "GitHub": "Upstream GitHub list. githubcopilot.com and DOMAIN-KEYWORD,github are omitted so Copilot stays on the AI policy. npm hosts and github-avatars.oss-cn-hongkong.aliyuncs.com are omitted. Load after AdvertisingLite and before AI.",
+        "Telegram": "Upstream Telegram list. IP-CIDR, IP-CIDR6, and IP-ASN keep no-resolve. Load before CNFallback.",
+        "AI": "Maintained in source/domains.json, including the former Copilot.list domains. YouTubeX rules are not repeated here. github.com, githubusercontent.com, githubassets.com, and githubcopilot.com stay here.",
         "AppleAI": "Maintained in source/domains.json. Load before AppleProxy and Apple.",
         "AppleProxy": "Upstream AppleProxy (App Store, iTunes, TestFlight, News, developer, Private Relay hosts).",
         "Apple": "Merged Apple.list with Apple_Domain.list. Load after AppleAI and AppleProxy.",
