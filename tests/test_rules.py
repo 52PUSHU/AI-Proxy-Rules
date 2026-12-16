@@ -11,6 +11,7 @@ LOAD_ORDER = [
     "YouTubeX",
     "GitHub",
     "Telegram",
+    "GoogleAI",
     "AI",
     "AppleAI",
     "AppleProxy",
@@ -110,6 +111,18 @@ class RuleTests(unittest.TestCase):
             ):
                 self.assertIn(rule, ai)
                 self.assertNotIn(rule, youtube)
+
+    def test_google_ai_split(self) -> None:
+        google = rules("Loon", "GoogleAI")
+        self.assertEqual(google, rules("Mihomo", "GoogleAI"))
+        for folder in ("Loon", "Mihomo"):
+            ai = set(rules(folder, "AI"))
+            self.assertFalse(set(google) & (ai | set(rules(folder, "YouTubeX"))))
+            for host in ("gemini.google.com", "notebooklm.google.com", "aistudio.google.com",
+                         "generativelanguage.googleapis.com", "deepmind.com", "antigravity.google"):
+                self.assertIn("DOMAIN-SUFFIX," + host, google)
+            for host in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com", "google.dev"):
+                self.assertIn("DOMAIN-SUFFIX," + host, ai)
 
     def test_github_and_telegram(self) -> None:
         snapshot = [
