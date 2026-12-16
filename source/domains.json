@@ -19,7 +19,12 @@
     "aida.googleapis.com",
     "alkalimakersuite-pa.clients6.google.com",
     "aisandbox-pa.googleapis.com",
-    "daily-cloudcode-pa.googleapis.com"
+    "daily-cloudcode-pa.googleapis.com",
+    "google.com",
+    "googleapis.com",
+    "googleusercontent.com",
+    "gstatic.com",
+    "google.dev"
   ],
   "AI": [
     "openai.com",
@@ -33,11 +38,6 @@
     "intercom.io",
     "intercomcdn.com",
     "DOMAIN-KEYWORD,openai",
-    "google.com",
-    "googleapis.com",
-    "gstatic.com",
-    "googleusercontent.com",
-    "google.dev",
     "grok.com",
     "grokipedia.com",
     "x.ai",

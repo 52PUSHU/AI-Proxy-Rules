@@ -6,7 +6,7 @@
 
 ## 加载顺序
 
-已有用户需要新增 `GoogleAI` 订阅，并将它放在 `AI` 前面。示例使用独立策略组 `GoogleAI`，请先创建该组或换成已有策略名。共享登录和静态资源仍按原规则匹配。若未新增订阅，原有的 `antigravity.google`、`deepmind.com` 等专用域名将继续向下匹配。
+Google 和 Google AI 共用 `GoogleAI` 订阅。请将其放在 `YouTubeX` 之后、`AI` 之前。原来只订阅 `AI` 的用户需要添加 `GoogleAI`，并指定已有策略或创建同名策略组。
 
 从上到下匹配。`AdvertisingLite` 保持第一：它已经拒绝 `collector-cdn.github.com`，而 `GitHub` 含有 `DOMAIN-SUFFIX,github.com`。`YouTubeX` 必须在 `AI` 之前且保持启用。要把 GitHub 分到单独策略，把 `GitHub` 放在 `AI` 之前。`github.com`、`githubusercontent.com`、`githubassets.com` 和 `githubcopilot.com` 仍留在 AI 里；不订阅 GitHub 时，前三个后缀继续由 AI 接管，`githubcopilot.com` 只在 AI 中。`Apple` 必须在 `AppleAI` 和 `AppleProxy` 之后。`Telegram` 放在 `CNFallback` 之前，让 IP 规则先于 `GEOIP,CN`。`CNFallback` 放在最后，再交给最终代理策略（替代 Global）。
 
@@ -18,8 +18,8 @@
 | 2 | `YouTubeX` | `YouTube与X` | YouTube、X/Twitter，以及精确的 YouTube Google 主机 |
 | 3 | `GitHub` | `代理选择` | GitHub 相关域名。不含 `githubcopilot.com`。放在 AI 之前 |
 | 4 | `Telegram` | `代理选择` | Telegram 域名，以及 `IP-CIDR`、`IP-CIDR6`、`IP-ASN`。放在 CNFallback 之前 |
-| 5 | `GoogleAI` | `GoogleAI` | Gemini、AI Studio、NotebookLM、Antigravity、DeepMind 等专用域名 |
-| 6 | `AI` | `AI工具` | 其他 AI 与通用 Google 域名。已包含原先的 Copilot 域名，以及 `github.com`、`githubusercontent.com`、`githubassets.com`、`githubcopilot.com` |
+| 5 | `GoogleAI` | `GoogleAI` | 通用 Google 服务及 Gemini、AI Studio、NotebookLM、Antigravity、DeepMind 等专用域名 |
+| 6 | `AI` | `AI工具` | 其他 AI 服务。已包含原先的 Copilot 域名，以及 `github.com`、`githubusercontent.com`、`githubassets.com`、`githubcopilot.com` |
 | 7 | `AppleAI` | `AI工具` | Apple Intelligence / Siri / Private Cloud Compute |
 | 8 | `AppleProxy` | `PROXY` | App Store、iTunes、TestFlight、News、Developer 等需要代理的 Apple 服务 |
 | 9 | `Apple` | `DIRECT` | 其余 Apple 服务直连 |
@@ -166,10 +166,10 @@ rules:
 - 参考语法：https://wiki.metacubex.one/config/rule-providers/ 和 https://nsloon.app/
 - 生成 Loon `AI.list` 和 Mihomo `AI.yaml` 时都会去掉与 YouTubeX 完全相同的规则。`youtube.com`、`x.com`、`ggpht.com` 等只存在于 YouTubeX。
 - `x.ai`、`xai.com`、`grok.com`、`grokipedia.com` 只属于 AI，不要放进 YouTubeX。
-- `youtubei.googleapis.com`、`youtube.googleapis.com`、`youtubeembeddedplayer.googleapis.com`、`wide-youtube.l.google.com`、`youtube-ui.l.google.com` 使用精确 `DOMAIN`，避免把其它 Google API 卷进 YouTubeX。`google.com` 与 `googleapis.com` 后缀仍留在 AI 中。YouTubeX 未生效时，这三个 `l.google.com` / `googleapis.com` 主机仍会被 AI 的 Google 后缀命中。
+- `youtubei.googleapis.com`、`youtube.googleapis.com`、`youtubeembeddedplayer.googleapis.com`、`wide-youtube.l.google.com`、`youtube-ui.l.google.com` 使用精确 `DOMAIN`，避免把其它 Google API 卷进 YouTubeX。`google.com` 与 `googleapis.com` 后缀归入 GoogleAI。YouTubeX 未生效时，上述 `l.google.com` / `googleapis.com` 主机仍会被 GoogleAI 的 Google 后缀命中。
 - 不收录 `gvt1.com` 和 `gvt2.com`。它们同时用于 Play 商店下载和 Chrome 更新。
 - `ggpht.com` 只写入 YouTubeX。该后缀也会匹配 Play / Chrome 网上应用店使用的 `lh*.ggpht.com`。
-- `yt3.googleusercontent.com` 仍会被 AI 的 `googleusercontent.com` 后缀命中。不要把整个 `googleusercontent.com` 挪进 YouTubeX。
+- `yt3.googleusercontent.com` 仍会被 GoogleAI 的 `googleusercontent.com` 后缀命中。不要把整个 `googleusercontent.com` 挪进 YouTubeX。
 - `ChinaMaxNoIP` 可能已经包含 `DOMAIN-SUFFIX,cn`。`CNFallback` 仍保留这一条和 `GEOIP,CN,no-resolve`，并放在最后。
 - `GitHub` 在 `AdvertisingLite` 之后、`AI` 之前。AI 继续保留 `github.com`、`githubusercontent.com`、`githubassets.com`、`githubcopilot.com`。发布的 GitHub 规则集去掉 `githubcopilot.com` 和 `DOMAIN-KEYWORD,github`，也去掉 `npmjs.com`、`npmjs.org`、`npm.community` 和 `github-avatars.oss-cn-hongkong.aliyuncs.com`。`collector-cdn.github.com` 只在 AdvertisingLite。
 - `Telegram` 含域名以及带 `no-resolve` 的 `IP-CIDR`、`IP-CIDR6`、`IP-ASN`，放在 `CNFallback` 之前。

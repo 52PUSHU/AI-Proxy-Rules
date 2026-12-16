@@ -101,8 +101,6 @@ class RuleTests(unittest.TestCase):
                 "DOMAIN-SUFFIX,xai.com",
                 "DOMAIN-SUFFIX,grok.com",
                 "DOMAIN-SUFFIX,grokipedia.com",
-                "DOMAIN-SUFFIX,google.com",
-                "DOMAIN-SUFFIX,googleapis.com",
                 "DOMAIN-SUFFIX,copilot.microsoft.com",
                 "DOMAIN-SUFFIX,copilot.cloud.microsoft",
                 "DOMAIN-SUFFIX,m365.cloud.microsoft",
@@ -122,7 +120,8 @@ class RuleTests(unittest.TestCase):
                          "generativelanguage.googleapis.com", "deepmind.com", "antigravity.google"):
                 self.assertIn("DOMAIN-SUFFIX," + host, google)
             for host in ("google.com", "googleapis.com", "googleusercontent.com", "gstatic.com", "google.dev"):
-                self.assertIn("DOMAIN-SUFFIX," + host, ai)
+                self.assertIn("DOMAIN-SUFFIX," + host, google)
+                self.assertNotIn("DOMAIN-SUFFIX," + host, ai)
 
     def test_github_and_telegram(self) -> None:
         snapshot = [

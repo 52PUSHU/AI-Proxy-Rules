@@ -1,7 +1,7 @@
 # Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
 # https://github.com/blackmatrix7/ios_rule_script
 # See NOTICE for attribution and local modifications.
-# Load before AI. Shared Google domains remain in AI.
+# Google and Google AI services. Load after YouTubeX.
 # USER-AGENT and URL-REGEX are omitted; Mihomo classical rule-providers do not support them.
 
 payload:
@@ -21,6 +21,11 @@ payload:
   - 'DOMAIN-SUFFIX,gemini.google'
   - 'DOMAIN-SUFFIX,gemini.google.com'
   - 'DOMAIN-SUFFIX,generativelanguage.googleapis.com'
+  - 'DOMAIN-SUFFIX,google.com'
+  - 'DOMAIN-SUFFIX,google.dev'
+  - 'DOMAIN-SUFFIX,googleapis.com'
+  - 'DOMAIN-SUFFIX,googleusercontent.com'
+  - 'DOMAIN-SUFFIX,gstatic.com'
   - 'DOMAIN-SUFFIX,labs.google'
   - 'DOMAIN-SUFFIX,notebook.google'
   - 'DOMAIN-SUFFIX,notebooklm.google'

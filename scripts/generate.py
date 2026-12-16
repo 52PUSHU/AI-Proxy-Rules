@@ -29,8 +29,6 @@ AI_ONLY = (
     "DOMAIN-SUFFIX,xai.com",
     "DOMAIN-SUFFIX,grok.com",
     "DOMAIN-SUFFIX,grokipedia.com",
-    "DOMAIN-SUFFIX,google.com",
-    "DOMAIN-SUFFIX,googleapis.com",
 )
 
 COPILOT_IN_AI = (
@@ -128,7 +126,9 @@ def check_invariants(sets: dict[str, list[str]]) -> None:
     youtube_x = set(sets["YouTubeX"])
     ai = set(sets["AI"])
     google_ai = set(sets["GoogleAI"])
-    if not google_ai or google_ai & (ai | youtube_x):
+    if not {"DOMAIN-SUFFIX,google.com", "DOMAIN-SUFFIX,googleapis.com"} <= google_ai:
+        raise SystemExit("GoogleAI must include shared Google domains")
+    if google_ai & (ai | youtube_x):
         raise SystemExit("GoogleAI must be nonempty and distinct from AI and YouTubeX")
     missing = [rule for rule in YOUTUBEX_REQUIRED if rule not in youtube_x]
     if missing:
@@ -203,7 +203,7 @@ def header_for(name: str, client: str) -> list[str]:
         "YouTubeX": "Upstream YouTube plus this repo's X/Twitter rules. Leak hosts stay exact DOMAIN rules. gvt1.com and gvt2.com are removed.",
         "GitHub": "Upstream GitHub list. githubcopilot.com and DOMAIN-KEYWORD,github are omitted so Copilot stays on the AI policy. npm hosts and github-avatars.oss-cn-hongkong.aliyuncs.com are omitted. Load after AdvertisingLite and before AI.",
         "Telegram": "Upstream Telegram list. IP-CIDR, IP-CIDR6, and IP-ASN keep no-resolve. Load before CNFallback.",
-        "GoogleAI": "Load before AI. Shared Google domains remain in AI.",
+        "GoogleAI": "Google and Google AI services. Load after YouTubeX.",
         "AI": "Maintained in source/domains.json, including the former Copilot.list domains. YouTubeX rules are not repeated here. github.com, githubusercontent.com, githubassets.com, and githubcopilot.com stay here.",
         "AppleAI": "Maintained in source/domains.json. Load before AppleProxy and Apple.",
         "AppleProxy": "Upstream AppleProxy (App Store, iTunes, TestFlight, News, developer, Private Relay hosts).",
