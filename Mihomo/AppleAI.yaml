@@ -5,6 +5,7 @@
 # USER-AGENT and URL-REGEX are omitted; Mihomo classical rule-providers do not support them.
 
 payload:
+  - 'DOMAIN,seed.siri.apple.com'
   - 'DOMAIN-SUFFIX,apple-cloudkit.com'
   - 'DOMAIN-SUFFIX,apple-dns.net'
   - 'DOMAIN-SUFFIX,apple-relay.akamaized.net'

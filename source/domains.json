@@ -121,6 +121,7 @@
     "periscope.tv"
   ],
   "AppleAI": [
+    "DOMAIN,seed.siri.apple.com",
     "gateway.icloud.com",
     "guzzoni.apple.com",
     "smoot.apple.com",

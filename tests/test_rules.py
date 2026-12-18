@@ -110,6 +110,21 @@ class RuleTests(unittest.TestCase):
                 self.assertIn(rule, ai)
                 self.assertNotIn(rule, youtube)
 
+    def test_apple_ai_siri_and_relay_hosts(self) -> None:
+        required = {
+            "DOMAIN,seed.siri.apple.com",
+            "DOMAIN-SUFFIX,guzzoni.apple.com",
+            "DOMAIN-SUFFIX,smoot.apple.com",
+            "DOMAIN-SUFFIX,apple-relay.apple.com",
+            "DOMAIN-SUFFIX,apple-relay.cloudflare.com",
+            "DOMAIN-SUFFIX,apple-relay.fastly-edge.com",
+            "DOMAIN-SUFFIX,cp4.cloudflare.com",
+            "DOMAIN-SUFFIX,mask-api.icloud.com",
+        }
+        for folder in ("Loon", "Mihomo"):
+            with self.subTest(folder=folder):
+                self.assertFalse(required.difference(rules(folder, "AppleAI")))
+
     def test_google_ai_split(self) -> None:
         google = rules("Loon", "GoogleAI")
         self.assertEqual(google, rules("Mihomo", "GoogleAI"))
