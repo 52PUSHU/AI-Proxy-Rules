@@ -31,3 +31,4 @@ payload:
   - 'DOMAIN-SUFFIX,notebooklm.google'
   - 'DOMAIN-SUFFIX,notebooklm.google.com'
   - 'DOMAIN-SUFFIX,rt.turns.goog'
+  - 'IP-CIDR,74.125.247.0/24,no-resolve'

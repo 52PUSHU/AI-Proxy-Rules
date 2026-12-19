@@ -24,7 +24,9 @@
     "googleapis.com",
     "googleusercontent.com",
     "gstatic.com",
-    "google.dev"
+    "google.dev",
+    "rt.turns.goog",
+    "IP-CIDR,74.125.247.0/24,no-resolve"
   ],
   "AI": [
     "openai.com",
