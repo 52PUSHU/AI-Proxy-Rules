@@ -30,3 +30,4 @@ payload:
   - 'DOMAIN-SUFFIX,notebook.google'
   - 'DOMAIN-SUFFIX,notebooklm.google'
   - 'DOMAIN-SUFFIX,notebooklm.google.com'
+  - 'DOMAIN-SUFFIX,rt.turns.goog'
