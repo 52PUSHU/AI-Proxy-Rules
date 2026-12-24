@@ -13,7 +13,6 @@ LOAD_ORDER = [
     "Telegram",
     "GoogleAI",
     "AI",
-    "AppleAI",
     "AppleProxy",
     "Apple",
     "TikTok",
@@ -53,7 +52,8 @@ class RuleTests(unittest.TestCase):
         self.assertIn("MITM", usage)
         self.assertIn("REJECT", loon)
         self.assertIn("YouTube与X", loon)
-        self.assertLess(loon.find("AppleAI.list"), loon.find("AppleProxy.list"))
+        self.assertNotIn("Loon/AppleAI.list", loon)
+        self.assertNotIn("Mihomo/AppleAI.yaml", mihomo)
         self.assertLess(loon.find("AppleProxy.list"), loon.find("Apple.list"))
         self.assertLess(loon.find("AdvertisingLite.list"), loon.find("GitHub.list"))
         self.assertLess(loon.find("GitHub.list"), loon.find("AI.list"))
@@ -157,10 +157,12 @@ class RuleTests(unittest.TestCase):
                 proxy = rules(folder, "AppleProxy")
                 direct = rules(folder, "Apple")
                 self.assertEqual(set(ai_required), set(ai))
+                self.assertTrue(set(ai_required) <= set(proxy))
+                self.assertEqual(len(proxy), 36 if folder == "Loon" else 32)
                 self.assertTrue(set(direct_required) <= set(direct))
                 self.assertNotIn("DOMAIN-SUFFIX,akadns.net", direct)
                 def route(host: str) -> str:
-                    for name, rule_set in (("AppleAI", ai), ("AppleProxy", proxy), ("Apple", direct)):
+                    for name, rule_set in (("AppleProxy", proxy), ("Apple", direct)):
                         if any(matches(rule, host) for rule in rule_set):
                             return name
                     return "unmatched"
@@ -176,7 +178,7 @@ class RuleTests(unittest.TestCase):
                              "inference.issuer.apple.com", "mask-api.fe2.apple-dns.net",
                              "ss-cleanup-proxy-prod.us-east-1m.app.apple.com",
                              "apple-carry-relay.cloudflare.com", "apple-relay.mask.apple-dns.net"):
-                    self.assertEqual(route(host), "AppleAI", host)
+                    self.assertEqual(route(host), "AppleProxy", host)
                 for host in ("news-client.apple.com", "testflight.apple.com",
                              "developer.apple.com", "tv.apple.com"):
                     self.assertEqual(route(host), "AppleProxy", host)
@@ -240,7 +242,7 @@ class RuleTests(unittest.TestCase):
             self.assertFalse(any("gvt1.com" in rule or "gvt2.com" in rule for rule in github + telegram))
 
     def test_client_parity_and_loon_only_types(self) -> None:
-        names = LOAD_ORDER + ["Microsoft365"]
+        names = LOAD_ORDER + ["Microsoft365", "AppleAI"]
         for name in names:
             loon = rules("Loon", name)
             mihomo = rules("Mihomo", name)
