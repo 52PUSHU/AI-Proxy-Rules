@@ -48,10 +48,22 @@ Local modifications:
   and IP-ASN with no-resolve. Load it before CNFallback.
 - blackmatrix7 Global and Netflix are not included.
 
-Lists maintained in source/domains.json (the AI services, AppleAI, Microsoft365,
-CNFallback, and the X/Twitter entries) are original to this repository. YouTubeX
+Lists maintained in source/domains.json (the AI services, Microsoft365,
+CNFallback, and the X/Twitter entries) are original to this repository.
+AppleAI and AppleDirect include MIT-licensed AppleFlow references as noted below. YouTubeX
 mixes those entries with the GPL YouTube list, so the generated YouTubeX files
 are covered by GPL-2.0-only.
+
+AppleFlow reference (MIT)
+=========================
+AppleAI and selected Apple direct domains are adapted from Kianuni/AppleFlow,
+rules/surge/Apple-PCC.list, Siri-Direct.list and Apple-APNs-Direct.list (v1.0.5):
+https://github.com/Kianuni/AppleFlow
+Copyright (c) 2026 Kianuni. License: licenses/AppleFlow-MIT.txt.
+Only Apple endpoints are included; no non-Apple AI rules, plugin, MITM, or DNS
+settings are copied. Published AppleProxy is a subset of the upstream snapshot
+for optional regional services, and Apple omits generic akadns.net; upstream
+snapshots remain unchanged. Existing GPL-covered derived files remain GPL-2.0-only.
 
 Refresh upstream snapshots with `python3 scripts/sync_upstream.py`, then rebuild
 outputs with `python3 scripts/generate.py`.
