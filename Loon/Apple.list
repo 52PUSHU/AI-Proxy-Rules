@@ -1,17 +1,20 @@
 # Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
 # https://github.com/blackmatrix7/ios_rule_script
 # See NOTICE for attribution and local modifications.
-# Merged Apple.list with Apple_Domain.list. Load after AppleAI and AppleProxy.
+# Apple upstream plus specific Siri, identity and APNs direct domains (AppleFlow MIT); omit generic akadns.net. Load after AppleAI and AppleProxy.
 
 DOMAIN,apple-events.akamaized.net
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
 DOMAIN,beatselectronicsllc.tt.omtrdc.net
+DOMAIN,dejavu.apple.com
 DOMAIN,e16991.b.akamaiedge.net
 DOMAIN,edge.apple
 DOMAIN,icons.axm-usercontent-apple.com
+DOMAIN,identity.apple.com
 DOMAIN,lookup-api.apple.com.edgekey.net
 DOMAIN,p-events-delivery.akamaized.net
+DOMAIN,sequoia.apple.com
 DOMAIN-SUFFIX,100beatscheap.com
 DOMAIN-SUFFIX,12diasdepresentesdeitunes.com
 DOMAIN-SUFFIX,12diasderegalosdeitunes.cl
@@ -64,7 +67,6 @@ DOMAIN-SUFFIX,airtunes.com
 DOMAIN-SUFFIX,airtunes.info
 DOMAIN-SUFFIX,airtunes.net
 DOMAIN-SUFFIX,ajtalk.com
-DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,albeats.com
 DOMAIN-SUFFIX,alchemysynth.com
 DOMAIN-SUFFIX,annstores.net
@@ -141,6 +143,7 @@ DOMAIN-SUFFIX,apple.com.cn
 DOMAIN-SUFFIX,apple.com.co
 DOMAIN-SUFFIX,apple.com.de
 DOMAIN-SUFFIX,apple.com.do
+DOMAIN-SUFFIX,apple.com.edgekey.net
 DOMAIN-SUFFIX,apple.com.gr
 DOMAIN-SUFFIX,apple.com.gy
 DOMAIN-SUFFIX,apple.com.jm
@@ -968,6 +971,7 @@ DOMAIN-SUFFIX,gobeatsye.com
 DOMAIN-SUFFIX,gobuyonlinestore.net
 DOMAIN-SUFFIX,goodsdunk.net
 DOMAIN-SUFFIX,gsp4-cn.ls.apple.com.edgekey.net
+DOMAIN-SUFFIX,guzzoni.apple.com
 DOMAIN-SUFFIX,headphonepubs.com
 DOMAIN-SUFFIX,headphones-cool.com
 DOMAIN-SUFFIX,headphones-dre.com
@@ -1433,6 +1437,7 @@ DOMAIN-SUFFIX,powerbook.eu
 DOMAIN-SUFFIX,promonsterbeatsbydre.com
 DOMAIN-SUFFIX,prostudiobeatscybersale.com
 DOMAIN-SUFFIX,pullstring.net
+DOMAIN-SUFFIX,push.apple.com
 DOMAIN-SUFFIX,quatrowireless.com
 DOMAIN-SUFFIX,quicktime.cc
 DOMAIN-SUFFIX,quicktime.com
@@ -1473,7 +1478,9 @@ DOMAIN-SUFFIX,shopmonsterbeats.com
 DOMAIN-SUFFIX,shopping-days.net
 DOMAIN-SUFFIX,shoppinguheadphones.com
 DOMAIN-SUFFIX,simplyipod.com
+DOMAIN-SUFFIX,siri.apple.com
 DOMAIN-SUFFIX,siri.com
+DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN-SUFFIX,sneaker666.com
 DOMAIN-SUFFIX,sneakerpage.net
 DOMAIN-SUFFIX,sneakerskick.com

@@ -111,19 +111,78 @@ class RuleTests(unittest.TestCase):
                 self.assertNotIn(rule, youtube)
 
     def test_apple_ai_siri_and_relay_hosts(self) -> None:
-        required = {
-            "DOMAIN,seed.siri.apple.com",
-            "DOMAIN-SUFFIX,guzzoni.apple.com",
-            "DOMAIN-SUFFIX,smoot.apple.com",
-            "DOMAIN-SUFFIX,apple-relay.apple.com",
-            "DOMAIN-SUFFIX,apple-relay.cloudflare.com",
-            "DOMAIN-SUFFIX,apple-relay.fastly-edge.com",
-            "DOMAIN-SUFFIX,cp4.cloudflare.com",
-            "DOMAIN-SUFFIX,mask-api.icloud.com",
-        }
+        ai_required = [
+                "DOMAIN,gspe1-ssl.ls.apple.com",
+                "DOMAIN,api-siri-prod.apple.com",
+                "DOMAIN-SUFFIX,smp-device-content.apple.com",
+                "DOMAIN-SUFFIX,issuer.apple.com",
+                "DOMAIN-SUFFIX,ropes.apple.com",
+                "DOMAIN,mask-api.icloud.com",
+                "DOMAIN,mask-api.fe2.apple-dns.net",
+                "DOMAIN,mask.icloud.com",
+                "DOMAIN,mask-h2.icloud.com",
+                "DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com",
+                "DOMAIN-SUFFIX,app.apple.com",
+                "DOMAIN-SUFFIX,apple-relay.apple.com",
+                "DOMAIN,apple-relay.mask.apple-dns.net",
+                "DOMAIN-SUFFIX,apple-relay.cloudflare.com",
+                "DOMAIN,apple-carry-relay.cloudflare.com",
+                "DOMAIN-SUFFIX,apple-relay.fastly-edge.com",
+                "DOMAIN-SUFFIX,apple-relay.akamaized.net",
+                "DOMAIN-SUFFIX,cp4.cloudflare.com"
+        ]
+        direct_required = [
+                "DOMAIN-SUFFIX,guzzoni.apple.com",
+                "DOMAIN-SUFFIX,siri.apple.com",
+                "DOMAIN,dejavu.apple.com",
+                "DOMAIN,sequoia.apple.com",
+                "DOMAIN-SUFFIX,smoot.apple.com",
+                "DOMAIN,identity.apple.com",
+                "DOMAIN-SUFFIX,push.apple.com",
+                "DOMAIN-SUFFIX,apple.com.edgekey.net"
+        ]
+        def matches(rule: str, host: str) -> bool:
+            kind, _, value = rule.partition(",")
+            if kind == "DOMAIN":
+                return host == value
+            if kind == "DOMAIN-SUFFIX":
+                return host == value or host.endswith("." + value)
+            if kind == "DOMAIN-KEYWORD":
+                return value in host
+            return False
+
         for folder in ("Loon", "Mihomo"):
             with self.subTest(folder=folder):
-                self.assertFalse(required.difference(rules(folder, "AppleAI")))
+                ai = rules(folder, "AppleAI")
+                proxy = rules(folder, "AppleProxy")
+                direct = rules(folder, "Apple")
+                self.assertEqual(set(ai_required), set(ai))
+                self.assertTrue(set(direct_required) <= set(direct))
+                self.assertNotIn("DOMAIN-SUFFIX,akadns.net", direct)
+                def route(host: str) -> str:
+                    for name, rule_set in (("AppleAI", ai), ("AppleProxy", proxy), ("Apple", direct)):
+                        if any(matches(rule, host) for rule in rule_set):
+                            return name
+                    return "unmatched"
+
+                for host in ("guzzoni.apple.com", "child.guzzoni.apple.com",
+                             "seed.siri.apple.com", "dejavu.apple.com", "sequoia.apple.com",
+                             "api-glb-sea.smoot.apple.com", "identity.apple.com", "api.push.apple.com",
+                             "apps.apple.com", "buy.itunes.apple.com", "gateway.icloud.com",
+                             "cdn.apple-cloudkit.com", "swcdn.apple.com", "ocsp.apple.com",
+                             "cdn-apple.com", "www.digicert.com"):
+                    self.assertEqual(route(host), "Apple", host)
+                for host in ("gspe1-ssl.ls.apple.com", "api-siri-prod.apple.com",
+                             "inference.issuer.apple.com", "mask-api.fe2.apple-dns.net",
+                             "ss-cleanup-proxy-prod.us-east-1m.app.apple.com",
+                             "apple-carry-relay.cloudflare.com", "apple-relay.mask.apple-dns.net"):
+                    self.assertEqual(route(host), "AppleAI", host)
+                for host in ("news-client.apple.com", "testflight.apple.com",
+                             "developer.apple.com", "tv.apple.com"):
+                    self.assertEqual(route(host), "AppleProxy", host)
+                for host in ("gemini.google.com", "chatgpt.com",
+                             "unrelated.akadns.net", "unrelated-siri.example.com"):
+                    self.assertEqual(route(host), "unmatched", host)
 
     def test_google_ai_split(self) -> None:
         google = rules("Loon", "GoogleAI")

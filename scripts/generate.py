@@ -21,6 +21,29 @@ from rulelib import (
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "source" / "upstream"
 
+# Keep regional optional services separate from common Apple traffic.
+APPLE_PROXY_KEEP = frozenset({
+    "DOMAIN,developer.apple.com",
+    "DOMAIN,devimages-cdn.apple.com",
+    "DOMAIN,devstreaming-cdn.apple.com",
+    "DOMAIN,docs-assets.developer.apple.com",
+    "DOMAIN,hls-svod.itunes.apple.com",
+    "DOMAIN,news-assets.apple.com",
+    "DOMAIN,news-client.apple.com",
+    "DOMAIN,news-edge.apple.com",
+    "DOMAIN,news-events.apple.com",
+    "DOMAIN,testflight.apple.com",
+    "DOMAIN,tv.applemusic.com",
+    "DOMAIN,uts-api.itunes.apple.com",
+    "DOMAIN-SUFFIX,apple.news",
+    "DOMAIN-SUFFIX,tv.apple.com",
+    "USER-AGENT,AppleNews*",
+    "USER-AGENT,AppleTV*",
+    "USER-AGENT,com.apple.news*",
+    "USER-AGENT,com.apple.tv*",
+})
+APPLE_DIRECT_OMIT = {"DOMAIN-SUFFIX,akadns.net"}
+
 # Identical YouTubeX rules are removed from AI for both clients.
 OMIT_DUPLICATE_OF = {"AI": "YouTubeX"}
 
@@ -109,8 +132,8 @@ def build_sets(custom: dict[str, list[str]]) -> dict[str, list[str]]:
         "GoogleAI": unique_sorted(custom["GoogleAI"]),
         "AI": unique_sorted(custom["AI"]),
         "AppleAI": unique_sorted(custom["AppleAI"]),
-        "AppleProxy": load_snapshot("AppleProxy"),
-        "Apple": load_snapshot("Apple"),
+        "AppleProxy": [rule for rule in load_snapshot("AppleProxy") if rule in APPLE_PROXY_KEEP],
+        "Apple": unique_sorted([rule for rule in load_snapshot("Apple") if rule not in APPLE_DIRECT_OMIT] + custom["AppleDirect"]),
         "TikTok": load_snapshot("TikTok"),
         "ChinaMaxNoIP": load_snapshot("ChinaMaxNoIP"),
         "CNFallback": unique_sorted(custom["CNFallback"]),
@@ -205,9 +228,9 @@ def header_for(name: str, client: str) -> list[str]:
         "Telegram": "Upstream Telegram list. IP-CIDR, IP-CIDR6, and IP-ASN keep no-resolve. Load before CNFallback.",
         "GoogleAI": "Google and Google AI services. Load after YouTubeX.",
         "AI": "Maintained in source/domains.json, including the former Copilot.list domains. YouTubeX rules are not repeated here. github.com, githubusercontent.com, githubassets.com, and githubcopilot.com stay here.",
-        "AppleAI": "Maintained in source/domains.json. Load before AppleProxy and Apple.",
-        "AppleProxy": "Upstream AppleProxy (App Store, iTunes, TestFlight, News, developer, Private Relay hosts).",
-        "Apple": "Merged Apple.list with Apple_Domain.list. Load after AppleAI and AppleProxy.",
+        "AppleAI": "Apple PCC and specific cloud AI endpoints (AppleFlow MIT). Load before AppleProxy and Apple; ordinary Siri stays direct.",
+        "AppleProxy": "Optional regional News, TV, TestFlight and developer services. Ordinary store, iCloud, Siri and certificate traffic stay direct.",
+        "Apple": "Apple upstream plus specific Siri, identity and APNs direct domains (AppleFlow MIT); omit generic akadns.net. Load after AppleAI and AppleProxy.",
         "TikTok": "Upstream TikTok.",
         "ChinaMaxNoIP": "Merged ChinaMaxNoIP.list with ChinaMaxNoIP_Domain.list. No IP-CIDR. Load before CNFallback.",
         "CNFallback": "Maintained in source/domains.json. GEOIP,CN stays here even if DOMAIN-SUFFIX,cn is also in ChinaMaxNoIP.",

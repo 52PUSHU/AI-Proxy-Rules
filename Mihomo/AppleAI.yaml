@@ -1,24 +1,25 @@
 # Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
 # https://github.com/blackmatrix7/ios_rule_script
 # See NOTICE for attribution and local modifications.
-# Maintained in source/domains.json. Load before AppleProxy and Apple.
+# Apple PCC and specific cloud AI endpoints (AppleFlow MIT). Load before AppleProxy and Apple; ordinary Siri stays direct.
 # USER-AGENT and URL-REGEX are omitted; Mihomo classical rule-providers do not support them.
 
 payload:
-  - 'DOMAIN,seed.siri.apple.com'
-  - 'DOMAIN-SUFFIX,apple-cloudkit.com'
-  - 'DOMAIN-SUFFIX,apple-dns.net'
+  - 'DOMAIN,api-siri-prod.apple.com'
+  - 'DOMAIN,apple-carry-relay.cloudflare.com'
+  - 'DOMAIN,apple-relay.mask.apple-dns.net'
+  - 'DOMAIN,gspe1-ssl.ls.apple.com'
+  - 'DOMAIN,mask-api.fe2.apple-dns.net'
+  - 'DOMAIN,mask-api.icloud.com'
+  - 'DOMAIN,mask-h2.icloud.com'
+  - 'DOMAIN,mask.icloud.com'
+  - 'DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com'
+  - 'DOMAIN-SUFFIX,app.apple.com'
   - 'DOMAIN-SUFFIX,apple-relay.akamaized.net'
   - 'DOMAIN-SUFFIX,apple-relay.apple.com'
   - 'DOMAIN-SUFFIX,apple-relay.cloudflare.com'
   - 'DOMAIN-SUFFIX,apple-relay.fastly-edge.com'
   - 'DOMAIN-SUFFIX,cp4.cloudflare.com'
-  - 'DOMAIN-SUFFIX,gateway.icloud.com'
-  - 'DOMAIN-SUFFIX,guzzoni.apple.com'
-  - 'DOMAIN-SUFFIX,ls.apple.com'
-  - 'DOMAIN-SUFFIX,mask-api.icloud.com'
-  - 'DOMAIN-SUFFIX,mask-h2.icloud.com'
-  - 'DOMAIN-SUFFIX,mask.icloud.com'
-  - 'DOMAIN-SUFFIX,siri.apple.com'
-  - 'DOMAIN-SUFFIX,smoot.apple.com'
-  - 'DOMAIN-KEYWORD,siri'
+  - 'DOMAIN-SUFFIX,issuer.apple.com'
+  - 'DOMAIN-SUFFIX,ropes.apple.com'
+  - 'DOMAIN-SUFFIX,smp-device-content.apple.com'
