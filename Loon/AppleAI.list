@@ -1,7 +1,7 @@
 # Derived from blackmatrix7/ios_rule_script where noted. License: GPL-2.0-only.
 # https://github.com/blackmatrix7/ios_rule_script
 # See NOTICE for attribution and local modifications.
-# Apple PCC and specific cloud AI endpoints (AppleFlow MIT). Load before AppleProxy and Apple; ordinary Siri stays direct.
+# Legacy compatibility list: Apple PCC and cloud AI endpoints (AppleFlow MIT). Included in AppleProxy; new configs need only AppleProxy.
 
 DOMAIN,api-siri-prod.apple.com
 DOMAIN,apple-carry-relay.cloudflare.com

@@ -61,8 +61,9 @@ rules/surge/Apple-PCC.list, Siri-Direct.list and Apple-APNs-Direct.list (v1.0.5)
 https://github.com/Kianuni/AppleFlow
 Copyright (c) 2026 Kianuni. License: licenses/AppleFlow-MIT.txt.
 Only Apple endpoints are included; no non-Apple AI rules, plugin, MITM, or DNS
-settings are copied. Published AppleProxy is a subset of the upstream snapshot
-for optional regional services, and Apple omits generic akadns.net; upstream
+settings are copied. Published AppleProxy combines the AppleAI entries with a subset of the upstream
+snapshot for optional regional services; the legacy AppleAI list is retained
+for subscription compatibility. Apple omits generic akadns.net; upstream
 snapshots remain unchanged. Existing GPL-covered derived files remain GPL-2.0-only.
 
 Refresh upstream snapshots with `python3 scripts/sync_upstream.py`, then rebuild
