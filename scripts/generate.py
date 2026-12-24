@@ -99,6 +99,7 @@ YOUTUBEX_REQUIRED = (
 RETIRED = (
     ("Loon", "Copilot.list"),
     ("Mihomo", "Copilot.yaml"),
+    ("Loon", "AdvertisingLite_MITM.plugin"),
 )
 
 
@@ -222,7 +223,7 @@ def header_for(name: str, client: str) -> list[str]:
         "See NOTICE for attribution and local modifications.",
     ]
     notes = {
-        "AdvertisingLite": "Merged AdvertisingLite.list with AdvertisingLite_Domain.list. URL-REGEX is kept for Loon; HTTPS matching needs MITM (Loon/AdvertisingLite_MITM.plugin).",
+        "AdvertisingLite": "Merged AdvertisingLite.list with AdvertisingLite_Domain.list. URL-REGEX is kept for Loon; HTTPS URL matching normally requires decryption; no MITM plugin is distributed.",
         "YouTubeX": "Upstream YouTube plus this repo's X/Twitter rules. Leak hosts stay exact DOMAIN rules. gvt1.com and gvt2.com are removed.",
         "GitHub": "Upstream GitHub list. githubcopilot.com and DOMAIN-KEYWORD,github are omitted so Copilot stays on the AI policy. npm hosts and github-avatars.oss-cn-hongkong.aliyuncs.com are omitted. Load after AdvertisingLite and before AI.",
         "Telegram": "Upstream Telegram list. IP-CIDR, IP-CIDR6, and IP-ASN keep no-resolve. Load before CNFallback.",
@@ -258,16 +259,6 @@ def main() -> None:
                 render(client, for_client(rules, client), header_for(name, client)),
                 encoding="utf-8",
             )
-    plugin_src = UPSTREAM / "AdvertisingLite_MITM.plugin"
-    plugin_dst = ROOT / "Loon" / "AdvertisingLite_MITM.plugin"
-    plugin_body = plugin_src.read_text(encoding="utf-8")
-    plugin_header = (
-        "# Upstream: blackmatrix7/ios_rule_script rule/Loon/AdvertisingLite/AdvertisingLite_MITM.plugin\n"
-        "# License: GPL-2.0-only. See NOTICE.\n"
-    )
-    if not plugin_body.startswith("# Upstream:"):
-        plugin_body = plugin_header + plugin_body
-    plugin_dst.write_text(plugin_body, encoding="utf-8")
     for folder, filename in RETIRED:
         stale = ROOT / folder / filename
         if stale.exists():
