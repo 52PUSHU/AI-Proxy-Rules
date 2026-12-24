@@ -75,14 +75,6 @@
         "IP-CIDR6",
         "GEOIP"
       ]
-    },
-    "AdvertisingLite_MITM": {
-      "sources": [
-        "rule/Loon/AdvertisingLite/AdvertisingLite_MITM.plugin"
-      ],
-      "updated": "",
-      "rules": 0,
-      "dropped_types": []
     }
   }
 }

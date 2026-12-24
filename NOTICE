@@ -30,9 +30,9 @@ Local modifications:
   the domestic list; they are not copied into YouTubeX.
 - Mihomo copies omit USER-AGENT and URL-REGEX. Classical rule-providers do not
   support those types. Loon copies keep them.
-- AdvertisingLite keeps its URL-REGEX rules for Loon. Matching those rules on
-  HTTPS requires MITM. Loon/AdvertisingLite_MITM.plugin is the upstream hint
-  and is only a hostname list, not a complete configuration.
+- AdvertisingLite keeps its URL-REGEX rules for Loon. HTTPS URL matching
+  normally requires decryption. The standalone MITM plugin and its vendored
+  snapshot are no longer distributed or generated.
 - The former Copilot.list domains were merged into AI. There is no separate
   Copilot ruleset.
 - GitHub publishes the upstream GitHub list except DOMAIN-SUFFIX,githubcopilot.com

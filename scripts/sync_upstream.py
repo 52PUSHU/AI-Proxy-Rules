@@ -79,7 +79,6 @@ SETS = {
     },
 }
 
-PLUGIN = "rule/Loon/AdvertisingLite/AdvertisingLite_MITM.plugin"
 
 
 def fetch(path: str) -> str:
@@ -190,14 +189,6 @@ def main() -> None:
         }
         print(f"{name}: {len(rules)} rules")
 
-    plugin = fetch(PLUGIN)
-    (UPSTREAM_DIR / "AdvertisingLite_MITM.plugin").write_text(plugin if plugin.endswith("\n") else plugin + "\n", encoding="utf-8")
-    sets["AdvertisingLite_MITM"] = {
-        "sources": [PLUGIN],
-        "updated": "",
-        "rules": 0,
-        "dropped_types": [],
-    }
     (UPSTREAM_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {UPSTREAM_DIR / 'manifest.json'}")
 

@@ -14,7 +14,7 @@ Google 和 Google AI 共用 `GoogleAI` 订阅。请将其放在 `YouTubeX` 之�
 
 | 顺序 | 规则集 | 策略 | 说明 |
 |---|---|---|---|
-| 1 | `AdvertisingLite` | `REJECT` | 去广告。含 URL-REGEX，HTTPS 建议配合 MITM。含 `collector-cdn.github.com`，保持在 GitHub 之前 |
+| 1 | `AdvertisingLite` | `REJECT` | 去广告。保留 URL-REGEX；本仓库不发布 MITM 插件。含 `collector-cdn.github.com`，保持在 GitHub 之前 |
 | 2 | `YouTubeX` | `YouTube与X` | YouTube、X/Twitter，以及精确的 YouTube Google 主机 |
 | 3 | `GitHub` | `代理选择` | GitHub 相关域名。不含 `githubcopilot.com`。放在 AI 之前 |
 | 4 | `Telegram` | `代理选择` | Telegram 域名，以及 `IP-CIDR`、`IP-CIDR6`、`IP-ASN`。放在 CNFallback 之前 |
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/ChinaMaxNoIP.
 https://raw.githubusercontent.com/52PUSHU/AI-Proxy-Rules/main/Loon/CNFallback.list, policy=DIRECT, tag=CNFallback, enabled=true
 ```
 
-`AdvertisingLite` 里的 URL-REGEX 在 HTTPS 上需要 MITM 才会命中。可参考 `Loon/AdvertisingLite_MITM.plugin`（只包含上游给出的 hostname，不是完整配置）。
+`AdvertisingLite` 中主机名等普通去广告规则无需 MITM；HTTPS 的 URL-REGEX 匹配通常需要解密，本仓库不发布 MITM 插件，也不建议为少量 URL 规则专门启用 HTTPS 解密。
 
 ## Mihomo
 
