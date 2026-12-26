@@ -101,6 +101,7 @@ class RuleTests(unittest.TestCase):
                 "DOMAIN-SUFFIX,xai.com",
                 "DOMAIN-SUFFIX,grok.com",
                 "DOMAIN-SUFFIX,grokipedia.com",
+                "DOMAIN-SUFFIX,chatgpt.livekit.cloud",
                 "DOMAIN-SUFFIX,copilot.microsoft.com",
                 "DOMAIN-SUFFIX,copilot.cloud.microsoft",
                 "DOMAIN-SUFFIX,m365.cloud.microsoft",
